@@ -1,82 +1,91 @@
-import { Logo } from "./ui/Logo";
-
+import { Logo } from "./ui/Logo"
 
 export default function FooterSection() {
   return (
-    <div className="w-full pt-10 flex flex-col justify-start items-start">
+    <div className="w-full flex flex-col justify-start items-center border-t border-[rgba(55,50,47,0.12)]">
       {/* Main Footer Content */}
-      <div className="self-stretch h-auto flex flex-col md:flex-row justify-between items-stretch pr-0 pb-8 pt-0">
-        <div className="h-auto p-4 md:p-8 flex flex-col justify-start items-start gap-8">
-          {/* Brand Section */}
-          <div className="self-stretch flex justify-start items-center">
-            <Logo width={140} height={140} />
-          </div>
-          <div className="text-[rgba(73,66,61,0.90)] text-sm font-medium leading-[18px] font-sans">
-            Gestão profissional para seu time
-          </div>
-
-          {/* Creator Credit */}
-          <div className="text-[rgba(73,66,61,0.70)] text-xs font-normal leading-[18px] font-sans">
-            Criado por{" "}
-            <a
-              href="https://cinzastudio.com.br"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-[#49423D] font-medium hover:underline"
-            >
-              Cinza Studio
-            </a>
+      <div className="w-full max-w-[1060px] px-6 py-12 md:py-16 flex flex-col md:flex-row justify-between items-start gap-12 md:gap-8">
+        {/* Left Side - Brand */}
+        <div className="flex flex-col justify-start items-start gap-6 md:max-w-[320px]">
+          <Logo width={90} height={90} />
+          <div className="flex flex-col gap-3">
+            <div className="text-[#49423D] text-base font-medium leading-6 font-sans">
+              Gestão profissional para seu time
+            </div>
+            <div className="text-[rgba(73,66,61,0.60)] text-sm font-normal leading-6 font-sans">
+              Estatísticas, rankings, cards de jogadores e muito mais para levar sua pelada ao próximo nível.
+            </div>
           </div>
         </div>
 
-        {/* Navigation Links */}
-        <div className="self-stretch p-4 md:p-8 flex flex-col sm:flex-row flex-wrap justify-start sm:justify-end items-start gap-6 md:gap-8">
+        {/* Right Side - Navigation */}
+        <div className="flex flex-row gap-12 md:gap-16 lg:gap-20">
           {/* Produto Column */}
-          <div className="flex flex-col justify-start items-start gap-3 flex-1 min-w-[120px]">
-            <div className="self-stretch text-[rgba(73,66,61,0.50)] text-sm font-medium leading-5 font-sans">
+          <div className="flex flex-col justify-start items-start gap-4">
+            <div className="text-[rgba(73,66,61,0.50)] text-xs font-semibold uppercase tracking-wider leading-4 font-sans">
               Produto
             </div>
-            <div className="flex flex-col justify-end items-start gap-2">
-              <div className="text-[#49423D] text-sm font-normal leading-5 font-sans cursor-pointer hover:text-[#37322F] transition-colors">
+            <div className="flex flex-col justify-start items-start gap-3">
+              <a href="#funcionalidades" className="text-[#49423D] text-sm font-normal leading-5 font-sans cursor-pointer hover:text-[#37322F] transition-colors">
                 Funcionalidades
-              </div>
-              <div className="text-[#49423D] text-sm font-normal leading-5 font-sans cursor-pointer hover:text-[#37322F] transition-colors">
+              </a>
+              <a href="#precos" className="text-[#49423D] text-sm font-normal leading-5 font-sans cursor-pointer hover:text-[#37322F] transition-colors">
                 Preços
-              </div>
+              </a>
             </div>
           </div>
 
           {/* Suporte Column */}
-          <div className="flex flex-col justify-start items-start gap-3 flex-1 min-w-[120px]">
-            <div className="text-[rgba(73,66,61,0.50)] text-sm font-medium leading-5 font-sans">Suporte</div>
-            <div className="flex flex-col justify-center items-start gap-2">
-              <div className="text-[#49423D] text-sm font-normal leading-5 font-sans cursor-pointer hover:text-[#37322F] transition-colors">
+          <div className="flex flex-col justify-start items-start gap-4">
+            <div className="text-[rgba(73,66,61,0.50)] text-xs font-semibold uppercase tracking-wider leading-4 font-sans">
+              Suporte
+            </div>
+            <div className="flex flex-col justify-start items-start gap-3">
+              <a href="#faq" className="text-[#49423D] text-sm font-normal leading-5 font-sans cursor-pointer hover:text-[#37322F] transition-colors">
                 FAQ
-              </div>
-              <div className="text-[#49423D] text-sm font-normal leading-5 font-sans cursor-pointer hover:text-[#37322F] transition-colors">
+              </a>
+              <a href="#contato" className="text-[#49423D] text-sm font-normal leading-5 font-sans cursor-pointer hover:text-[#37322F] transition-colors">
                 Contato
-              </div>
+              </a>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Bottom Section with Pattern */}
-      <div className="self-stretch h-12 relative overflow-hidden border-t border-b border-[rgba(55,50,47,0.12)]">
-        <div className="absolute inset-0 w-full h-full overflow-hidden">
+      {/* Bottom Bar with Decorative Pattern */}
+      <div className="w-full border-t border-[rgba(55,50,47,0.12)] relative overflow-hidden">
+        {/* Diagonal Pattern Background */}
+        <div className="absolute inset-0 w-full h-full overflow-hidden opacity-30">
           <div className="w-full h-full relative">
-            {Array.from({ length: 400 }).map((_, i) => (
+            {Array.from({ length: 200 }).map((_, i) => (
               <div
                 key={i}
-                className="absolute w-[300px] h-16 border border-[rgba(3,7,18,0.08)]"
+                className="absolute h-4 rotate-[-45deg] origin-top-left outline outline-[0.5px] outline-[rgba(3,7,18,0.08)] outline-offset-[-0.25px]"
                 style={{
-                  left: `${i * 300 - 600}px`,
-                  top: "-120px",
-                  transform: "rotate(-45deg)",
-                  transformOrigin: "top left",
+                  top: `${i * 16 - 60}px`,
+                  left: "-100%",
+                  width: "300%",
                 }}
               />
             ))}
+          </div>
+        </div>
+
+        {/* Content */}
+        <div className="w-full max-w-[1060px] mx-auto px-6 py-6 flex flex-col md:flex-row justify-between items-center gap-4 relative z-10">
+          <div className="text-[rgba(73,66,61,0.60)] text-sm font-normal leading-5 font-sans text-center md:text-left">
+            © {new Date().getFullYear()} Flick Videos. Todos os direitos reservados.
+          </div>
+          <div className="text-[rgba(73,66,61,0.70)] text-sm font-normal leading-5 font-sans">
+            Criado por{" "}
+            <a
+              href="https://cinzastudio.com.br"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#37322F] font-medium hover:underline transition-all"
+            >
+              Cinza Studio
+            </a>
           </div>
         </div>
       </div>
