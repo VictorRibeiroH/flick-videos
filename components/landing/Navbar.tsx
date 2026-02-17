@@ -1,6 +1,8 @@
 "use client"
 
 import { Logo } from "../ui/Logo"
+import { SignedIn, SignedOut, UserButton } from "@clerk/nextjs"
+import Link from "next/link"
 
 export function Navbar() {
   return (
@@ -28,13 +30,43 @@ export function Navbar() {
           </div>
         </div>
         
-        {/* Login Button */}
-        <div className="h-6 sm:h-7 md:h-8 flex justify-start items-start gap-2 sm:gap-3">
-          <button className="px-2 sm:px-3 md:px-[14px] py-1 sm:py-[6px] bg-white hover:bg-[#f9f8f7] shadow-[0px_1px_2px_rgba(55,50,47,0.12)] overflow-hidden rounded-full flex justify-center items-center transition-colors cursor-pointer">
-            <div className="flex flex-col justify-center text-[#37322F] text-xs md:text-[13px] font-medium leading-5 font-sans">
-              Entrar
+        {/* Auth Buttons */}
+        <div className="h-6 sm:h-7 md:h-8 flex justify-start items-center gap-2 sm:gap-3">
+          <SignedOut>
+            <Link href="/sign-in">
+              <button className="px-2 sm:px-3 md:px-[14px] py-1 sm:py-[6px] bg-white hover:bg-[#f9f8f7] shadow-[0px_1px_2px_rgba(55,50,47,0.12)] overflow-hidden rounded-full flex justify-center items-center transition-colors cursor-pointer">
+                <div className="flex flex-col justify-center text-[#37322F] text-xs md:text-[13px] font-medium leading-5 font-sans">
+                  Entrar
+                </div>
+              </button>
+            </Link>
+            <Link href="/sign-up" className="hidden sm:block">
+              <button className="px-2 sm:px-3 md:px-[14px] py-1 sm:py-[6px] bg-[#37322F] hover:bg-[#49423D] shadow-[0px_1px_2px_rgba(55,50,47,0.12)] overflow-hidden rounded-full flex justify-center items-center transition-colors cursor-pointer">
+                <div className="flex flex-col justify-center text-white text-xs md:text-[13px] font-medium leading-5 font-sans">
+                  Criar conta
+                </div>
+              </button>
+            </Link>
+          </SignedOut>
+          <SignedIn>
+            <Link href="/dashboard">
+              <button className="px-2 sm:px-3 md:px-[14px] py-1 sm:py-[6px] bg-white hover:bg-[#f9f8f7] shadow-[0px_1px_2px_rgba(55,50,47,0.12)] overflow-hidden rounded-full flex justify-center items-center transition-colors cursor-pointer">
+                <div className="flex flex-col justify-center text-[#37322F] text-xs md:text-[13px] font-medium leading-5 font-sans">
+                  Dashboard
+                </div>
+              </button>
+            </Link>
+            <div className="flex items-center">
+              <UserButton 
+                appearance={{
+                  elements: {
+                    avatarBox: "w-7 h-7 sm:w-8 sm:h-8"
+                  }
+                }}
+                afterSignOutUrl="/"
+              />
             </div>
-          </button>
+          </SignedIn>
         </div>
       </div>
     </div>

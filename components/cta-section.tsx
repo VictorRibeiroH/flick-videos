@@ -1,5 +1,8 @@
 "use client"
 
+import { SignedIn, SignedOut } from "@clerk/nextjs"
+import Link from "next/link"
+
 export default function CTASection() {
   return (
     <div className="w-full relative overflow-hidden flex flex-col justify-center items-center gap-2">
@@ -34,12 +37,26 @@ export default function CTASection() {
           </div>
           <div className="w-full max-w-[497px] flex flex-col justify-center items-center gap-12">
             <div className="flex justify-start items-center gap-4">
-              <button className="h-10 px-12 py-[6px] relative bg-[#37322F] shadow-[0px_0px_0px_2.5px_rgba(255,255,255,0.08)_inset] overflow-hidden rounded-full flex justify-center items-center cursor-pointer hover:bg-[#2A2520] transition-colors">
-                <div className="w-44 h-[41px] absolute left-0 top-0 bg-gradient-to-b from-[rgba(255,255,255,0)] to-[rgba(0,0,0,0.10)] mix-blend-multiply pointer-events-none"></div>
-                <div className="flex flex-col justify-center text-white text-[13px] font-medium leading-5 font-sans">
-                  Começar grátis
-                </div>
-              </button>
+              <SignedOut>
+                <Link href="/sign-up">
+                  <button className="h-10 px-12 py-[6px] relative bg-[#37322F] shadow-[0px_0px_0px_2.5px_rgba(255,255,255,0.08)_inset] overflow-hidden rounded-full flex justify-center items-center cursor-pointer hover:bg-[#2A2520] transition-colors">
+                    <div className="w-44 h-[41px] absolute left-0 top-0 bg-gradient-to-b from-[rgba(255,255,255,0)] to-[rgba(0,0,0,0.10)] mix-blend-multiply pointer-events-none"></div>
+                    <div className="flex flex-col justify-center text-white text-[13px] font-medium leading-5 font-sans">
+                      Começar grátis
+                    </div>
+                  </button>
+                </Link>
+              </SignedOut>
+              <SignedIn>
+                <Link href="/dashboard">
+                  <button className="h-10 px-12 py-[6px] relative bg-[#37322F] shadow-[0px_0px_0px_2.5px_rgba(255,255,255,0.08)_inset] overflow-hidden rounded-full flex justify-center items-center cursor-pointer hover:bg-[#2A2520] transition-colors">
+                    <div className="w-44 h-[41px] absolute left-0 top-0 bg-gradient-to-b from-[rgba(255,255,255,0)] to-[rgba(0,0,0,0.10)] mix-blend-multiply pointer-events-none"></div>
+                    <div className="flex flex-col justify-center text-white text-[13px] font-medium leading-5 font-sans">
+                      Ir para Dashboard
+                    </div>
+                  </button>
+                </Link>
+              </SignedIn>
             </div>
           </div>
         </div>

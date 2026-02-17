@@ -1,3 +1,6 @@
+import { SignedIn, SignedOut } from "@clerk/nextjs"
+import Link from "next/link"
+
 export function HeroSection() {
   return (
     <div className="pt-16 sm:pt-20 md:pt-24 lg:pt-[216px] pb-8 sm:pb-12 md:pb-16 flex flex-col justify-start items-center px-2 sm:px-4 md:px-8 lg:px-0 w-full sm:pl-0 sm:pr-0 pl-0 pr-0">
@@ -29,15 +32,32 @@ export function HeroSection() {
 
       <div className="w-full max-w-[497px] lg:w-[497px] flex flex-col justify-center items-center gap-4 sm:gap-5 relative z-10 mt-8 sm:mt-10 md:mt-12 lg:mt-14">
         <div className="backdrop-blur-[8.25px] flex flex-col sm:flex-row justify-center items-center gap-3 sm:gap-4">
-          <button className="group h-11 sm:h-12 md:h-[52px] px-7 sm:px-9 md:px-12 lg:px-14 py-2.5 sm:py-3 relative bg-[#37322F] hover:bg-[#2F2A28] shadow-[0px_0px_0px_2.5px_rgba(255,255,255,0.08)_inset,0px_4px_12px_rgba(55,50,47,0.25)] hover:shadow-[0px_0px_0px_2.5px_rgba(255,255,255,0.12)_inset,0px_6px_16px_rgba(55,50,47,0.35)] overflow-hidden rounded-full flex justify-center items-center cursor-pointer transition-all duration-300 transform hover:scale-[1.02]">
-            <div className="w-24 sm:w-28 md:w-32 lg:w-48 h-[41px] absolute left-0 top-[-0.5px] bg-gradient-to-b from-[rgba(255,255,255,0.08)] to-[rgba(0,0,0,0.15)] mix-blend-overlay"></div>
-            <div className="flex items-center gap-2 justify-center text-white text-sm sm:text-base md:text-[16px] font-semibold leading-5 font-sans relative z-10">
-              Criar time grátis
-              <svg className="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M13 7l5 5m0 0l-5 5m5-5H6" />
-              </svg>
-            </div>
-          </button>
+          <SignedOut>
+            <Link href="/sign-up">
+              <button className="group h-11 sm:h-12 md:h-[52px] px-7 sm:px-9 md:px-12 lg:px-14 py-2.5 sm:py-3 relative bg-[#37322F] hover:bg-[#2F2A28] shadow-[0px_0px_0px_2.5px_rgba(255,255,255,0.08)_inset,0px_4px_12px_rgba(55,50,47,0.25)] hover:shadow-[0px_0px_0px_2.5px_rgba(255,255,255,0.12)_inset,0px_6px_16px_rgba(55,50,47,0.35)] overflow-hidden rounded-full flex justify-center items-center cursor-pointer transition-all duration-300 transform hover:scale-[1.02]">
+                <div className="w-24 sm:w-28 md:w-32 lg:w-48 h-[41px] absolute left-0 top-[-0.5px] bg-gradient-to-b from-[rgba(255,255,255,0.08)] to-[rgba(0,0,0,0.15)] mix-blend-overlay"></div>
+                <div className="flex items-center gap-2 justify-center text-white text-sm sm:text-base md:text-[16px] font-semibold leading-5 font-sans relative z-10">
+                  Criar time grátis
+                  <svg className="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                  </svg>
+                </div>
+              </button>
+            </Link>
+          </SignedOut>
+          <SignedIn>
+            <Link href="/dashboard">
+              <button className="group h-11 sm:h-12 md:h-[52px] px-7 sm:px-9 md:px-12 lg:px-14 py-2.5 sm:py-3 relative bg-[#37322F] hover:bg-[#2F2A28] shadow-[0px_0px_0px_2.5px_rgba(255,255,255,0.08)_inset,0px_4px_12px_rgba(55,50,47,0.25)] hover:shadow-[0px_0px_0px_2.5px_rgba(255,255,255,0.12)_inset,0px_6px_16px_rgba(55,50,47,0.35)] overflow-hidden rounded-full flex justify-center items-center cursor-pointer transition-all duration-300 transform hover:scale-[1.02]">
+                <div className="w-24 sm:w-28 md:w-32 lg:w-48 h-[41px] absolute left-0 top-[-0.5px] bg-gradient-to-b from-[rgba(255,255,255,0.08)] to-[rgba(0,0,0,0.15)] mix-blend-overlay"></div>
+                <div className="flex items-center gap-2 justify-center text-white text-sm sm:text-base md:text-[16px] font-semibold leading-5 font-sans relative z-10">
+                  Ir para Dashboard
+                  <svg className="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                  </svg>
+                </div>
+              </button>
+            </Link>
+          </SignedIn>
         </div>
         
         {/* Subtle info text */}
