@@ -2,6 +2,7 @@ import type React from "react"
 import type { Metadata } from "next"
 import { Inter, Instrument_Serif } from "next/font/google"
 import { ClerkProvider } from '@clerk/nextjs'
+import { ptBR } from '@clerk/localizations'
 import "./globals.css"
 
 const inter = Inter({
@@ -89,7 +90,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <ClerkProvider>
+    <ClerkProvider localization={ptBR}>
       <html lang="pt-BR" className={`${inter.variable} ${instrumentSerif.variable} antialiased`}>
         <head>
           <link rel="preconnect" href="https://fonts.googleapis.com" />
